@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Gaming Hub - Games, tournaments and top-ups">
+<title>Gaming Hub Nepal</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#080808;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#111;padding:17px 5%;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #541414;
+ position:sticky;top:0;z-index:5;
+}
+.logo{font-size:22px;font-weight:bold;color:#ff3030}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+nav a:hover{color:#ff3030}
+.hero{
+ padding:75px 20px;text-align:center;
+ background:radial-gradient(ellipse at center,#401010,#090909 70%);
+}
+.hero h1{font-size:clamp(35px,7vw,65px);margin-bottom:15px}
+.red{color:#ff3030}
+.hero p{color:#bbb;margin-bottom:25px}
+.btn{
+ display:inline-block;background:#ed2525;color:white;
+ padding:13px 22px;border-radius:8px;
+ border:0;text-decoration:none;font-weight:bold;
+ cursor:pointer;
+}
+.btn:hover{background:#a90000}
+section{padding:45px 6%}
+.heading{text-align:center;font-size:27px;margin-bottom:25px}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:18px;
+}
+.card{
+ background:#151515;border:1px solid #3d2424;
+ border-radius:13px;overflow:hidden;
+ transition:.2s;
+}
+.card:hover{transform:translateY(-4px);border-color:#ff3030}
+.game-art{
+ height:135px;display:flex;align-items:center;
+ justify-content:center;font-size:55px;
+ background:linear-gradient(135deg,#380b0b,#171717);
+}
+.card-content{padding:17px}
+.card h3{margin-bottom:9px}
+.card p{color:#aaa;font-size:13px;line-height:1.5;margin-bottom:15px}
+.tag{color:#ff5151;font-size:11px}
+.panel{
+ max-width:650px;margin:auto;background:#151515;
+ padding:25px;border:1px solid #572020;border-radius:13px;
+}
+input,select,textarea{
+ width:100%;padding:13px;margin:8px 0 15px;
+ background:#090909;color:white;
+ border:1px solid #444;border-radius:7px;
+}
+label{font-size:13px;color:#ccc}
+footer{
+ padding:25px;text-align:center;background:#111;
+ color:#999;font-size:13px;
+}
+footer a{color:#ff4141}
+#message{margin-top:12px;color:#ff6666}
+@media(max-width:550px){
+ header{align-items:flex-start;gap:12px;flex-direction:column}
+ nav{gap:13px}
+ .hero{padding:55px 15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">⚡ GAMING HUB</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#games">Games</a>
+  <a href="#tournaments">Tournament</a>
+  <a href="#topup">Top-up</a>
+  <a href="#contact">Contact</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <p class="red">WELCOME TO GAMING HUB NEPAL</p>
+ <h1>LEVEL UP YOUR <span class="red">GAME</span></h1>
+ <p>Your gaming destination for games, tournaments and top-ups.</p>
+ <a href="#games" class="btn">EXPLORE GAMES</a>
+</section>
+
+<section id="games">
+ <h2 class="heading">🎮 POPULAR GAMES</h2>
+ <div class="cards">
+
+  <article class="card">
+   <div class="game-art">🔥</div>
+   <div class="card-content">
+    <span class="tag">BATTLE ROYALE</span>
+    <h3>Free Fire</h3>
+    <p>Explore Free Fire gaming and top-up services.</p>
+    <button class="btn" onclick="chooseGame('Free Fire')">Explore</button>
+   </div>
+  </article>
+
+  <article class="card">
+   <div class="game-art">🎯</div>
+   <div class="card-content">
+    <span class="tag">BATTLE ROYALE</span>
+    <h3>PUBG Mobile</h3>
+    <p>Discover PUBG Mobile gaming.</p>
+    <button class="btn" onclick="chooseGame('PUBG Mobile')">Explore</button>
+   </div>
+  </article>
+
+  <article class="card">
+   <div class="game-art">⚽</div>
+   <div class="card-content">
+    <span class="tag">SPORTS</span>
+    <h3>eFootball</h3>
+    <p>Explore football gaming and coin services.</p>
+    <button class="btn" onclick="chooseGame('eFootball')">Explore</button>
+   </div>
+  </article>
+
+  <article class="card">
+   <div class="game-art">💥</div>
+   <div class="card-content">
+    <span class="tag">ACTION</span>
+    <h3>COD Mobile</h3>
+    <p>Discover Call of Duty Mobile.</p>
+    <button class="btn" onclick="chooseGame('COD Mobile')">Explore</button>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<section id="tournaments">
+ <h2 class="heading">🏆 TOURNAMENTS</h2>
+ <div class="panel" style="text-align:center">
+  <h2>Gaming Tournaments</h2>
+  <p style="color:#aaa;margin:15px 0">
+   Tournament announcements and registration will appear here.
+  </p>
+  <button class="btn" onclick="alert('Tournament registration will be available soon!')">
+   Coming Soon
+  </button>
+ </div>
+</section>
+
+<section id="topup">
+ <h2 class="heading">💎 GAME TOP-UP</h2>
+ <div class="panel">
+  <h3 style="margin-bottom:15px">Top-up Request</h3>
+  <form id="topupForm">
+   <label>Your Name</label>
+   <input id="customer" placeholder="Enter your name" required>
+
+   <label>Select Game</label>
+   <select id="game">
+    <option>Free Fire</option>
+    <option>PUBG Mobile</option>
+    <option>eFootball</option>
+    <option>COD Mobile</option>
+   </select>
+
+   <label>Player UID</label>
+   <input id="uid" placeholder="Enter Player UID" required>
+
+   <label>Package</label>
+   <select id="package">
+    <option>Contact for price</option>
+    <option>Custom package</option>
+   </select>
+
+   <button class="btn" type="submit">Send Request</button>
+  </form>
+  <p id="message"></p>
+ </div>
+</section>
+
+<section id="contact">
+ <h2 class="heading">📞 CONTACT US</h2>
+ <div class="panel" style="text-align:center">
+  <h3>Need Help?</h3>
+  <p style="color:#aaa;margin:15px">
+   Contact our gaming support team.
+  </p>
+  <a class="btn" href="https://wa.me/9779743766779" target="_blank">
+   WhatsApp Support
+  </a>
+ </div>
+</section>
+</main>
+
+<footer>
+ <p>© 2026 GAMING HUB NEPAL</p>
+ <p style="margin-top:8px">Made for Gamers ❤️</p>
+</footer>
+
+<script>
+function chooseGame(name){
+ document.getElementById("game").value=name;
+ document.getElementById("topup").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("topupForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const customer=document.getElementById("customer").value;
+ const game=document.getElementById("game").value;
+ const uid=document.getElementById("uid").value;
+ const pack=document.getElementById("package").value;
+
+ const msg="Hello Gaming Hub!%0A"+
+ "Name: "+encodeURIComponent(customer)+"%0A"+
+ "Game: "+encodeURIComponent(game)+"%0A"+
+ "UID: "+encodeURIComponent(uid)+"%0A"+
+ "Package: "+encodeURIComponent(pack);
+
+ document.getElementById("message").textContent=
+ "Opening WhatsApp to send your request...";
+ window.open("https://wa.me/9779743766779?text="+msg,"_blank");
+});
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(console.error);
+ });
+}
+</script>
+</body>
+</html>
