@@ -1,246 +1,311 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="Gaming Hub - Games, tournaments and top-ups">
+<meta name="description" content="Gaming Hub Nepal - games, tournaments and top-ups">
 <title>Gaming Hub Nepal</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
- background:#080808;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#111;padding:17px 5%;
- display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #541414;
- position:sticky;top:0;z-index:5;
-}
-.logo{font-size:22px;font-weight:bold;color:#ff3030}
-nav{display:flex;gap:17px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:13px}
-nav a:hover{color:#ff3030}
-.hero{
- padding:75px 20px;text-align:center;
- background:radial-gradient(ellipse at center,#401010,#090909 70%);
-}
-.hero h1{font-size:clamp(35px,7vw,65px);margin-bottom:15px}
-.red{color:#ff3030}
-.hero p{color:#bbb;margin-bottom:25px}
-.btn{
- display:inline-block;background:#ed2525;color:white;
- padding:13px 22px;border-radius:8px;
- border:0;text-decoration:none;font-weight:bold;
- cursor:pointer;
-}
-.btn:hover{background:#a90000}
-section{padding:45px 6%}
-.heading{text-align:center;font-size:27px;margin-bottom:25px}
-.cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:18px;
-}
-.card{
- background:#151515;border:1px solid #3d2424;
- border-radius:13px;overflow:hidden;
- transition:.2s;
-}
-.card:hover{transform:translateY(-4px);border-color:#ff3030}
-.game-art{
- height:135px;display:flex;align-items:center;
- justify-content:center;font-size:55px;
- background:linear-gradient(135deg,#380b0b,#171717);
-}
-.card-content{padding:17px}
-.card h3{margin-bottom:9px}
-.card p{color:#aaa;font-size:13px;line-height:1.5;margin-bottom:15px}
-.tag{color:#ff5151;font-size:11px}
-.panel{
- max-width:650px;margin:auto;background:#151515;
- padding:25px;border:1px solid #572020;border-radius:13px;
-}
-input,select,textarea{
- width:100%;padding:13px;margin:8px 0 15px;
- background:#090909;color:white;
- border:1px solid #444;border-radius:7px;
-}
+:root{--bg:#080808;--panel:#151515;--line:#402020;--red:#ff3030;--muted:#aaa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.5}
+header{position:sticky;top:0;z-index:10;background:#101010;border-bottom:1px solid #542020;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:21px;color:var(--red)}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#eee;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--red)}
+button,.btn{background:var(--red);color:white;border:0;border-radius:8px;padding:11px 16px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:#292929;border:1px solid #555}
+button.danger{background:#7e1717}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1100px;margin:auto}
+.hero{text-align:center;padding:75px 18px 65px;background:radial-gradient(ellipse at center,#421010 0%,#080808 72%)}
+.hero .eyebrow{color:#ff7777;font-size:13px;letter-spacing:2px}
+.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.12;margin:14px 0}
+.red{color:var(--red)}
+.hero p{color:#ccc;margin:0 auto 24px;max-width:620px}
+section{padding:42px 5%}
+h2.section-title{text-align:center;font-size:27px;margin-bottom:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.art{height:120px;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,#430d0d,#191919)}
+.card-body{padding:17px}
+.card p,.muted{color:var(--muted);font-size:14px}
+.card h3{margin:6px 0}
+.panel{padding:20px;max-width:760px;margin:0 auto}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
 label{font-size:13px;color:#ccc}
-footer{
- padding:25px;text-align:center;background:#111;
- color:#999;font-size:13px;
-}
-footer a{color:#ff4141}
-#message{margin-top:12px;color:#ff6666}
-@media(max-width:550px){
- header{align-items:flex-start;gap:12px;flex-direction:column}
- nav{gap:13px}
- .hero{padding:55px 15px}
-}
+input,select,textarea{width:100%;padding:12px;background:#090909;color:#fff;border:1px solid #555;border-radius:7px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--red);border-color:var(--red)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.notice{padding:11px;border-radius:8px;background:#211313;border:1px solid #623030;color:#ffcaca;margin:12px 0;font-size:13px}
+.success{color:#86efac}.error{color:#ff8b8b}
+.hidden{display:none!important}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.status{font-size:12px;border-radius:30px;padding:4px 9px;background:#3a2c0b;color:#ffd76a}
+.list{display:grid;gap:10px;margin-top:14px}
+.item{background:#0d0d0d;border:1px solid #333;border-radius:9px;padding:13px}
+.item p{font-size:13px;color:#bbb;margin:4px 0}
+footer{text-align:center;background:#111;padding:25px;color:#999;font-size:13px}
+#authBox{max-width:520px}
+small{color:#999}
+@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.hero{padding:58px 15px}section{padding:34px 15px}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">⚡ GAMING HUB</div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#games">Games</a>
-  <a href="#tournaments">Tournament</a>
-  <a href="#topup">Top-up</a>
-  <a href="#contact">Contact</a>
- </nav>
+  <div class="logo">⚡ GAMING HUB NEPAL</div>
+  <nav>
+    <a href="#home">Home</a><a href="#games">Games</a><a href="#tournaments">Tournaments</a><a href="#topup">Top-up</a><a href="#account">Account</a><a href="#admin" id="adminNav" class="hidden">Admin</a>
+  </nav>
+  <div class="row">
+    <span id="userLabel" class="muted">Guest</span>
+    <button id="authToggle" class="secondary" type="button">Login</button>
+  </div>
 </header>
 
 <main>
 <section class="hero" id="home">
- <p class="red">WELCOME TO GAMING HUB NEPAL</p>
- <h1>LEVEL UP YOUR <span class="red">GAME</span></h1>
- <p>Your gaming destination for games, tournaments and top-ups.</p>
- <a href="#games" class="btn">EXPLORE GAMES</a>
+  <div class="eyebrow">WELCOME TO GAMING HUB NEPAL</div>
+  <h1>LEVEL UP YOUR <span class="red">GAME</span></h1>
+  <p>Your gaming destination for games, tournaments and top-up requests.</p>
+  <a href="#games" class="btn">EXPLORE GAMES</a>
 </section>
 
 <section id="games">
- <h2 class="heading">🎮 POPULAR GAMES</h2>
- <div class="cards">
-
-  <article class="card">
-   <div class="game-art">🔥</div>
-   <div class="card-content">
-    <span class="tag">BATTLE ROYALE</span>
-    <h3>Free Fire</h3>
-    <p>Explore Free Fire gaming and top-up services.</p>
-    <button class="btn" onclick="chooseGame('Free Fire')">Explore</button>
-   </div>
-  </article>
-
-  <article class="card">
-   <div class="game-art">🎯</div>
-   <div class="card-content">
-    <span class="tag">BATTLE ROYALE</span>
-    <h3>PUBG Mobile</h3>
-    <p>Discover PUBG Mobile gaming.</p>
-    <button class="btn" onclick="chooseGame('PUBG Mobile')">Explore</button>
-   </div>
-  </article>
-
-  <article class="card">
-   <div class="game-art">⚽</div>
-   <div class="card-content">
-    <span class="tag">SPORTS</span>
-    <h3>eFootball</h3>
-    <p>Explore football gaming and coin services.</p>
-    <button class="btn" onclick="chooseGame('eFootball')">Explore</button>
-   </div>
-  </article>
-
-  <article class="card">
-   <div class="game-art">💥</div>
-   <div class="card-content">
-    <span class="tag">ACTION</span>
-    <h3>COD Mobile</h3>
-    <p>Discover Call of Duty Mobile.</p>
-    <button class="btn" onclick="chooseGame('COD Mobile')">Explore</button>
-   </div>
-  </article>
-
- </div>
+  <h2 class="section-title">🎮 POPULAR GAMES</h2>
+  <div class="cards">
+    <article class="card"><div class="art">🔥</div><div class="card-body"><h3>Free Fire</h3><p>Battle royale gaming and diamond top-up requests.</p><button type="button" onclick="pickGame('Free Fire')">Choose game</button></div></article>
+    <article class="card"><div class="art">🎯</div><div class="card-body"><h3>PUBG Mobile</h3><p>Explore PUBG Mobile and UC top-up requests.</p><button type="button" onclick="pickGame('PUBG Mobile')">Choose game</button></div></article>
+    <article class="card"><div class="art">⚽</div><div class="card-body"><h3>eFootball</h3><p>Football gaming and coin top-up requests.</p><button type="button" onclick="pickGame('eFootball')">Choose game</button></div></article>
+    <article class="card"><div class="art">💥</div><div class="card-body"><h3>COD Mobile</h3><p>Action gaming and CP top-up requests.</p><button type="button" onclick="pickGame('COD Mobile')">Choose game</button></div></article>
+  </div>
 </section>
 
 <section id="tournaments">
- <h2 class="heading">🏆 TOURNAMENTS</h2>
- <div class="panel" style="text-align:center">
-  <h2>Gaming Tournaments</h2>
-  <p style="color:#aaa;margin:15px 0">
-   Tournament announcements and registration will appear here.
-  </p>
-  <button class="btn" onclick="alert('Tournament registration will be available soon!')">
-   Coming Soon
-  </button>
- </div>
+  <h2 class="section-title">🏆 TOURNAMENTS</h2>
+  <div class="panel">
+    <div class="row"><h3>Available tournaments</h3><small id="tournamentCount">Loading…</small></div>
+    <div id="tournamentList" class="list"><p class="muted">Connect Firebase to load tournaments.</p></div>
+  </div>
 </section>
 
 <section id="topup">
- <h2 class="heading">💎 GAME TOP-UP</h2>
- <div class="panel">
-  <h3 style="margin-bottom:15px">Top-up Request</h3>
-  <form id="topupForm">
-   <label>Your Name</label>
-   <input id="customer" placeholder="Enter your name" required>
-
-   <label>Select Game</label>
-   <select id="game">
-    <option>Free Fire</option>
-    <option>PUBG Mobile</option>
-    <option>eFootball</option>
-    <option>COD Mobile</option>
-   </select>
-
-   <label>Player UID</label>
-   <input id="uid" placeholder="Enter Player UID" required>
-
-   <label>Package</label>
-   <select id="package">
-    <option>Contact for price</option>
-    <option>Custom package</option>
-   </select>
-
-   <button class="btn" type="submit">Send Request</button>
-  </form>
-  <p id="message"></p>
- </div>
+  <h2 class="section-title">💎 TOP-UP REQUEST</h2>
+  <div class="panel">
+    <p class="muted">Sign in first, then submit your player details. This form records a request; it does not process payments automatically.</p>
+    <form id="orderForm">
+      <div class="form-grid">
+        <div class="field"><label for="orderGame">Game</label><select id="orderGame"><option>Free Fire</option><option>PUBG Mobile</option><option>eFootball</option><option>COD Mobile</option></select></div>
+        <div class="field"><label for="playerId">Player UID / ID</label><input id="playerId" required maxlength="40" placeholder="Enter your game UID"></div>
+        <div class="field"><label for="packageName">Package</label><input id="packageName" required maxlength="80" placeholder="e.g. 115 Diamonds"></div>
+        <div class="field"><label for="paymentMethod">Payment method</label><select id="paymentMethod"><option>eSewa</option><option>Khalti</option><option>Other</option></select></div>
+        <div class="field full"><label for="paymentRef">Payment reference (optional)</label><input id="paymentRef" maxlength="100" placeholder="Transaction ID, if already paid"></div>
+      </div>
+      <div class="actions"><button type="submit">Submit top-up request</button></div>
+      <p id="orderMessage" class="notice hidden" aria-live="polite"></p>
+    </form>
+  </div>
 </section>
 
-<section id="contact">
- <h2 class="heading">📞 CONTACT US</h2>
- <div class="panel" style="text-align:center">
-  <h3>Need Help?</h3>
-  <p style="color:#aaa;margin:15px">
-   Contact our gaming support team.
-  </p>
-  <a class="btn" href="https://wa.me/9779743766779" target="_blank">
-   WhatsApp Support
-  </a>
- </div>
+<section id="account">
+  <h2 class="section-title">👤 ACCOUNT</h2>
+  <div class="panel" id="authBox">
+    <h3 id="authTitle">Login / Register</h3>
+    <p class="muted" style="margin:6px 0 15px">Create an account or sign in to register for tournaments and send top-up requests.</p>
+    <form id="authForm">
+      <div class="field"><label for="displayName">Name (for registration)</label><input id="displayName" maxlength="60" placeholder="Your name"></div>
+      <div class="field" style="margin-top:10px"><label for="email">Email</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field" style="margin-top:10px"><label for="password">Password</label><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div>
+      <div class="actions"><button id="loginButton" type="submit">Login</button><button id="registerButton" type="button" class="secondary">Create account</button><button id="logoutButton" type="button" class="danger hidden">Logout</button></div>
+      <p id="authMessage" class="notice hidden" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h3>My recent top-up requests</h3>
+    <div id="myOrders" class="list"><p class="muted">Login to view your requests.</p></div>
+  </div>
+</section>
+
+<section id="admin" class="hidden">
+  <h2 class="section-title">🛡️ ADMIN PANEL</h2>
+  <div class="panel">
+    <div class="row"><h3>Top-up orders</h3><span class="status">Admin access</span></div>
+    <div id="adminOrders" class="list"><p class="muted">Loading orders…</p></div>
+    <hr style="border-color:#333;margin:22px 0">
+    <h3>Create tournament</h3>
+    <form id="tournamentForm" style="margin-top:12px">
+      <div class="form-grid">
+        <div class="field"><label for="tName">Tournament name</label><input id="tName" required maxlength="80"></div>
+        <div class="field"><label for="tGame">Game</label><select id="tGame"><option>Free Fire</option><option>PUBG Mobile</option><option>eFootball</option><option>COD Mobile</option></select></div>
+        <div class="field"><label for="tDate">Date</label><input id="tDate" type="date" required></div>
+        <div class="field"><label for="tSlots">Slots</label><input id="tSlots" type="number" min="2" max="500" value="48" required></div>
+        <div class="field full"><label for="tDetails">Details / entry information</label><textarea id="tDetails" rows="3" maxlength="500" placeholder="Rules, time, entry details…"></textarea></div>
+      </div>
+      <div class="actions"><button type="submit">Publish tournament</button></div>
+      <p id="adminMessage" class="notice hidden"></p>
+    </form>
+    <hr style="border-color:#333;margin:22px 0">
+    <h3>Tournament registrations</h3>
+    <div id="adminRegistrations" class="list"><p class="muted">No registrations loaded.</p></div>
+  </div>
 </section>
 </main>
 
-<footer>
- <p>© 2026 GAMING HUB NEPAL</p>
- <p style="margin-top:8px">Made for Gamers ❤️</p>
-</footer>
+<footer>© 2026 Gaming Hub Nepal · Play responsibly</footer>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-function chooseGame(name){
- document.getElementById("game").value=name;
- document.getElementById("topup").scrollIntoView({behavior:"smooth"});
+/*
+  IMPORTANT: Replace every placeholder below with your own Firebase Web App config.
+  Firebase Console > Project settings > Your apps > Web app.
+*/
+const firebaseConfig = {
+  apiKey: "AIzaSyB8_3OOJCnJE9PVj4crrs8SVjulA3FJjR0",
+  authDomain: "nepali-gaming-hub.firebaseapp.com",
+  projectId: "nepali-gaming-hub",
+  storageBucket: "nepali-gaming-hub.firebasestorage.app",
+  messagingSenderId: "981228563270",
+  appId: "1:981228563270:web:91cdd5b9d979d86a151347"
+};
+
+let auth=null, db=null, currentUser=null, isAdmin=false, isRegisterMode=false;
+const $ = id => document.getElementById(id);
+function message(id,text,isError=false){
+  const el=$(id); el.textContent=text; el.classList.remove("hidden","error","success");
+  el.classList.add(isError?"error":"success");
 }
-document.getElementById("topupForm").addEventListener("submit",function(e){
- e.preventDefault();
- const customer=document.getElementById("customer").value;
- const game=document.getElementById("game").value;
- const uid=document.getElementById("uid").value;
- const pack=document.getElementById("package").value;
+function clearMessage(id){$(id).classList.add("hidden")}
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function pickGame(game){$("orderGame").value=game;$("topup").scrollIntoView({behavior:"smooth"});}
+function configured(){return firebaseConfig.apiKey!=="PASTE_YOUR_API_KEY" && firebaseConfig.projectId!=="PASTE_YOUR_PROJECT_ID";}
+function requireLogin(){if(!currentUser){message("orderMessage","Please login first to submit a request.",true);$("account").scrollIntoView({behavior:"smooth"});return false;}return true;}
 
- const msg="Hello Gaming Hub!%0A"+
- "Name: "+encodeURIComponent(customer)+"%0A"+
- "Game: "+encodeURIComponent(game)+"%0A"+
- "UID: "+encodeURIComponent(uid)+"%0A"+
- "Package: "+encodeURIComponent(pack);
+if(configured() && window.firebase){
+  firebase.initializeApp(firebaseConfig); auth=firebase.auth(); db=firebase.firestore();
+  auth.onAuthStateChanged(async user=>{
+    currentUser=user; isAdmin=false;
+    if(user){
+      $("userLabel").textContent=user.email||"Signed in";
+      $("authToggle").textContent="Account";
+      $("logoutButton").classList.remove("hidden");
+      try{
+        const adminDoc=await db.collection("admins").doc(user.uid).get();
+        isAdmin=adminDoc.exists;
+      }catch(e){console.error(e);}
+      $("adminNav").classList.toggle("hidden",!isAdmin);
+      $("authTitle").textContent="Signed in";
+      $("authMessage").classList.add("hidden");
+      loadMyOrders();
+      if(isAdmin){loadAdminOrders();loadAdminRegistrations();}
+    }else{
+      $("userLabel").textContent="Guest";$("authToggle").textContent="Login";
+      $("logoutButton").classList.add("hidden");$("adminNav").classList.add("hidden");
+      $("authTitle").textContent="Login / Register";
+      $("myOrders").innerHTML='<p class="muted">Login to view your requests.</p>';
+      $("admin").classList.add("hidden");
+    }
+  });
+  loadTournaments();
+}else{
+  message("authMessage","Firebase setup required: add your Firebase Web App config in this file, enable Email/Password Authentication and create Firestore.",true);
+  $("authMessage").classList.remove("hidden");
+  $("tournamentList").innerHTML='<p class="muted">Firebase setup required before tournaments can load.</p>';
+}
 
- document.getElementById("message").textContent=
- "Opening WhatsApp to send your request...";
- window.open("https://wa.me/9779743766779?text="+msg,"_blank");
+$("authToggle").addEventListener("click",()=>$("account").scrollIntoView({behavior:"smooth"}));
+$("loginButton").addEventListener("click",e=>{isRegisterMode=false;$("authTitle").textContent="Login";$("displayName").required=false;});
+$("registerButton").addEventListener("click",async()=>{
+  isRegisterMode=true;$("displayName").required=true;
+  if(!auth){message("authMessage","Firebase is not configured yet.",true);return;}
+  const name=$("displayName").value.trim(), email=$("email").value.trim(), password=$("password").value;
+  if(!name||!email||password.length<6){message("authMessage","Enter your name, valid email and password of at least 6 characters.",true);return;}
+  try{
+    const cred=await auth.createUserWithEmailAndPassword(email,password);
+    await cred.user.updateProfile({displayName:name});
+    await db.collection("users").doc(cred.user.uid).set({name,email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    message("authMessage","Account created successfully.");
+  }catch(e){message("authMessage",e.message,true);}
 });
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js").catch(console.error);
- });
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!auth){message("authMessage","Firebase is not configured yet.",true);return;}
+  const email=$("email").value.trim(),password=$("password").value;
+  try{await auth.signInWithEmailAndPassword(email,password);message("authMessage","Login successful.");}
+  catch(err){message("authMessage",err.message,true);}
+});
+$("logoutButton").addEventListener("click",()=>auth&&auth.signOut());
+$("orderForm").addEventListener("submit",async e=>{
+  e.preventDefault();clearMessage("orderMessage");
+  if(!configured()||!db){message("orderMessage","Firebase is not configured yet.",true);return;}
+  if(!requireLogin())return;
+  const data={uid:currentUser.uid,email:currentUser.email||"",game:$("orderGame").value,playerId:$("playerId").value.trim(),packageName:$("packageName").value.trim(),paymentMethod:$("paymentMethod").value,paymentRef:$("paymentRef").value.trim(),status:"Pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+  try{await db.collection("orders").add(data);$("orderForm").reset();message("orderMessage","Request submitted! You can track its status in your account.");loadMyOrders();}
+  catch(err){message("orderMessage",err.message,true);}
+});
+async function loadMyOrders(){
+  if(!db||!currentUser)return;
+  try{
+    const snap=await db.collection("orders").where("uid","==",currentUser.uid).limit(30).get();
+    $("myOrders").innerHTML=snap.empty?'<p class="muted">No requests yet.</p>':snap.docs.map(d=>{const x=d.data();return `<div class="item"><div class="row"><b>${escapeHTML(x.game)} · ${escapeHTML(x.packageName)}</b><span class="status">${escapeHTML(x.status)}</span></div><p>Player UID: ${escapeHTML(x.playerId)}</p><p>Payment: ${escapeHTML(x.paymentMethod)}</p></div>`;}).join("");
+  }catch(e){$("myOrders").innerHTML='<p class="error">Could not load requests. Check Firestore rules.</p>';}
 }
+async function loadTournaments(){
+  if(!db)return;
+  try{
+    const snap=await db.collection("tournaments").orderBy("createdAt","desc").limit(30).get();
+    $("tournamentCount").textContent=snap.size+" listed";
+    $("tournamentList").innerHTML=snap.empty?'<p class="muted">No tournaments published yet.</p>':snap.docs.map(d=>{const t=d.data();return `<div class="item"><div class="row"><b>${escapeHTML(t.name)}</b><span class="status">${escapeHTML(t.game)}</span></div><p>Date: ${escapeHTML(t.date||"To be announced")} · Slots: ${escapeHTML(t.slots)}</p><p>${escapeHTML(t.details||"")}</p><button type="button" onclick="joinTournament('${d.id}')">Register</button></div>`;}).join("");
+  }catch(e){$("tournamentList").innerHTML='<p class="error">Unable to load tournaments. Check Firestore rules.</p>';}
+}
+async function joinTournament(id){
+  if(!currentUser){message("authMessage","Login before tournament registration.",true);$("account").scrollIntoView({behavior:"smooth"});return;}
+  const playerName=prompt("Enter your in-game player name:");
+  if(!playerName||!playerName.trim())return;
+  const playerId=prompt("Enter your in-game UID:");
+  if(!playerId||!playerId.trim())return;
+  try{
+    await db.collection("tournamentRegistrations").add({tournamentId:id,uid:currentUser.uid,email:currentUser.email||"",playerName:playerName.trim(),playerId:playerId.trim(),createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    alert("Tournament registration submitted!");
+  }catch(e){alert("Registration failed: "+e.message);}
+}
+$("tournamentForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!isAdmin){message("adminMessage","Admin access required.",true);return;}
+  try{
+    await db.collection("tournaments").add({name:$("tName").value.trim(),game:$("tGame").value,date:$("tDate").value,slots:Number($("tSlots").value),details:$("tDetails").value.trim(),createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:currentUser.uid});
+    $("tournamentForm").reset();message("adminMessage","Tournament published.");loadTournaments();
+  }catch(err){message("adminMessage",err.message,true);}
+});
+async function loadAdminOrders(){
+  if(!db||!isAdmin)return;
+  $("admin").classList.remove("hidden");
+  try{
+    const snap=await db.collection("orders").orderBy("createdAt","desc").limit(100).get();
+    $("adminOrders").innerHTML=snap.empty?'<p class="muted">No orders yet.</p>':snap.docs.map(d=>{const x=d.data();return `<div class="item"><div class="row"><b>${escapeHTML(x.game)} · ${escapeHTML(x.packageName)}</b><span class="status">${escapeHTML(x.status)}</span></div><p>Name/email: ${escapeHTML(x.email)}</p><p>Player UID: ${escapeHTML(x.playerId)} · Payment: ${escapeHTML(x.paymentMethod)}</p><p>Reference: ${escapeHTML(x.paymentRef||"Not provided")}</p>${x.status==="Pending"?`<button type="button" onclick="acceptOrder('${d.id}')">Accept order</button>`:""}</div>`;}).join("");
+  }catch(e){$("adminOrders").innerHTML='<p class="error">Could not load orders. Check admin setup and rules.</p>';}
+}
+async function acceptOrder(id){
+  if(!isAdmin)return;
+  try{await db.collection("orders").doc(id).update({status:"Accepted",acceptedAt:firebase.firestore.FieldValue.serverTimestamp()});loadAdminOrders();}
+  catch(e){alert("Update failed: "+e.message);}
+}
+async function loadAdminRegistrations(){
+  if(!db||!isAdmin)return;
+  try{
+    const snap=await db.collection("tournamentRegistrations").limit(100).get();
+    $("adminRegistrations").innerHTML=snap.empty?'<p class="muted">No registrations yet.</p>':snap.docs.map(d=>{const x=d.data();return `<div class="item"><b>${escapeHTML(x.playerName)}</b><p>Game UID: ${escapeHTML(x.playerId)}</p><p>${escapeHTML(x.email)}</p><p>Tournament ID: ${escapeHTML(x.tournamentId)}</p></div>`;}).join("");
+  }catch(e){$("adminRegistrations").innerHTML='<p class="error">Could not load registrations.</p>';}
+}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));}
 </script>
 </body>
 </html>
